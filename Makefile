@@ -33,28 +33,56 @@ BONUS_SRCS = $(filter-out srcs/main.c, $(SRCS)) \
 OBJS       = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 BONUS_OBJS = $(BONUS_SRCS:%.c=$(OBJ_DIR)/%.o)
 
+# ---------- Battlefield colors ----------
+RESET  = \033[0m
+BOLD   = \033[1m
+GREY   = \033[90m
+RED    = \033[91m
+GREEN  = \033[92m
+YELLOW = \033[93m
+BLUE   = \033[94m
+CYAN   = \033[96m
+
+TAG    = $(GREY)[$(YELLOW)NOSS NOSS$(GREY)]$(RESET)
+
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(MAKE) -C $(LIBFT_DIR)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+	@$(MAKE) -s -C $(LIBFT_DIR) --no-print-directory
+	@printf "$(TAG) $(CYAN)libft$(RESET) deployed as reinforcements\n"
+	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+	@printf "$(TAG) $(BOLD)$(GREEN)VICTORY$(RESET) - $(BOLD)$(NAME)$(RESET) is ready for battle\n"
 
 bonus: $(BONUS_OBJS)
-	$(MAKE) -C $(LIBFT_DIR)
-	$(CC) $(CFLAGS) $(BONUS_OBJS) $(LIBFT) -o $(BONUS)
+	@$(MAKE) -s -C $(LIBFT_DIR) --no-print-directory
+	@$(CC) $(CFLAGS) $(BONUS_OBJS) $(LIBFT) -o $(BONUS)
+	@printf "$(TAG) $(BOLD)$(BLUE)SUPPORT CLASS$(RESET) - $(BOLD)$(BONUS)$(RESET) joined the squad\n"
 
 $(OBJ_DIR)/%.o: %.c $(HEADER)
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	@printf "$(TAG) $(GREEN)+ $(BOLD)%s$(RESET)$(GREEN) joined the game$(RESET)\n" "$<"
 
 clean:
-	rm -rf $(OBJ_DIR)
-	$(MAKE) -C $(LIBFT_DIR) clean
+	@for f in $(OBJS) $(BONUS_OBJS); do \
+		if [ -f $$f ]; then \
+			printf "$(TAG) $(YELLOW)make$(RESET) [$(RED)AK-47$(RESET)] $(RED)%s$(RESET)\n" "$$f"; \
+		fi; \
+	done
+	@rm -rf $(OBJ_DIR)
+	@$(MAKE) -s -C $(LIBFT_DIR) clean --no-print-directory
 
 fclean: clean
-	rm -f $(NAME) $(BONUS)
-	$(MAKE) -C $(LIBFT_DIR) fclean
+	@for f in $(NAME) $(BONUS) $(LIBFT); do \
+		if [ -f $$f ]; then \
+			printf "$(TAG) $(YELLOW)make$(RESET) [$(RED)HEADSHOT$(RESET)] $(BOLD)$(RED)%s$(RESET)\n" "$$f"; \
+		fi; \
+	done
+	@rm -f $(NAME) $(BONUS)
+	@$(MAKE) -s -C $(LIBFT_DIR) fclean --no-print-directory
 
-re: fclean all
+re: fclean
+	@printf "$(TAG) $(BOLD)$(CYAN)ROUND RESTART$(RESET)\n"
+	@$(MAKE) --no-print-directory all
 
 .PHONY: all bonus clean fclean re
