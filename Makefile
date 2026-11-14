@@ -3,10 +3,12 @@ BONUS     = checker
 CC        = cc
 CFLAGS    = -Wall -Wextra -Werror
 
-LIBFT_DIR = libft
+LIBFT_DIR = Tools/libft
 LIBFT     = $(LIBFT_DIR)/libft.a
-INCLUDES  = -Iincludes -I$(LIBFT_DIR)
-HEADER    = includes/push_swap.h
+INCLUDES  = -Iincludes -I$(LIBFT_DIR) -ITools/ft_printf -ITools/get_next_line
+HEADER    = includes/push_swap.h $(LIBFT_DIR)/libft.h \
+            Tools/ft_printf/ft_printf.h \
+            Tools/get_next_line/get_next_line.h
 
 OBJ_DIR   = obj
 
@@ -24,11 +26,13 @@ SRCS      = srcs/main.c \
             srcs/strategies/complex.c \
             srcs/strategies/medium.c \
             srcs/strategies/simple.c \
-            srcs/strategies/tiny_sort.c
+            srcs/strategies/tiny_sort.c \
+            srcs/utilts/m_utils.c \
+            srcs/utilts/s_utils.c
 
 BONUS_SRCS = $(filter-out srcs/main.c, $(SRCS)) \
-             bonus/checker.c \
-             bonus/checker_ops.c
+             bonus/checker_bonus.c \
+             bonus/checker_ops_bonus.c
 
 OBJS       = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 BONUS_OBJS = $(BONUS_SRCS:%.c=$(OBJ_DIR)/%.o)
@@ -53,7 +57,9 @@ $(NAME): $(OBJS)
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 	@printf "$(TAG) $(BOLD)$(GREEN)VICTORY$(RESET) - $(BOLD)$(NAME)$(RESET) is ready for battle\n"
 
-bonus: $(BONUS_OBJS)
+bonus: $(BONUS)
+
+$(BONUS): $(BONUS_OBJS)
 	@$(MAKE) -s -C $(LIBFT_DIR) --no-print-directory
 	@$(CC) $(CFLAGS) $(BONUS_OBJS) $(LIBFT) -o $(BONUS)
 	@printf "$(TAG) $(BOLD)$(BLUE)SUPPORT CLASS$(RESET) - $(BOLD)$(BONUS)$(RESET) joined the squad\n"
@@ -64,7 +70,7 @@ $(OBJ_DIR)/%.o: %.c $(HEADER)
 	@printf "$(TAG) $(GREEN)+ $(BOLD)%s$(RESET)$(GREEN) joined the game$(RESET)\n" "$<"
 
 clean:
-	@for f in $(OBJS) $(BONUS_OBJS); do \
+	@for f in $(sort $(OBJS) $(BONUS_OBJS)); do \
 		if [ -f $$f ]; then \
 			printf "$(TAG) $(YELLOW)make$(RESET) [$(RED)AK-47$(RESET)] $(RED)%s$(RESET)\n" "$$f"; \
 		fi; \

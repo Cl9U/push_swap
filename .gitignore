@@ -72,5 +72,7 @@ program
 .tldr
 .vscomplete
 *.json
-main.c
+#main.c
 *.txt
+push_swap
+checker

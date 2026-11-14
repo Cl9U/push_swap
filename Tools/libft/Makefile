@@ -1,8 +1,10 @@
 NAME = libft.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-INCLUDE = -I.
-HEADER = libft.h
+INCLUDE = -I. -I../ft_printf -I../get_next_line
+HEADER = libft.h \
+         ../ft_printf/ft_printf.h \
+         ../get_next_line/get_next_line.h
 SRCS = ft_isalpha.c \
        ft_isdigit.c \
        ft_isalnum.c \
@@ -45,7 +47,25 @@ SRCS = ft_isalpha.c \
        ft_lstdelone.c \
        ft_lstclear.c \
        ft_lstiter.c \
-       ft_lstmap.c
+       ft_lstmap.c \
+       ../ft_printf/ft_printf.c \
+       ../ft_printf/ft_parse.c \
+       ../ft_printf/ft_print_char.c \
+       ../ft_printf/ft_print_str.c \
+       ../ft_printf/ft_print_ptr.c \
+       ../ft_printf/ft_print_nbr.c \
+       ../ft_printf/ft_print_unsigned.c \
+       ../ft_printf/ft_print_hex_low.c \
+       ../ft_printf/ft_print_hex_up.c \
+       ../ft_printf/ft_print_percent.c \
+       ../ft_printf/ft_printchar_count.c \
+       ../ft_printf/ft_utoa.c \
+       ../ft_printf/ft_write_all.c \
+       ../ft_printf/ft_print_float.c \
+       ../ft_printf/ft_dtoa.c \
+       ../ft_printf/ft_dtoa.c \
+       ../get_next_line/get_next_line.c \
+       ../get_next_line/get_next_line_utils.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
