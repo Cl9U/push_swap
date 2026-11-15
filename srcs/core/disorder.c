@@ -6,7 +6,7 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 14:32:18 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/14 14:44:30 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/15 18:56:52 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ double	compute_disorder(t_stack *stack_a)
 	t_stack	*stack_j;
 	long	mistakes;
 	long	total;
-	
+
 	stack_i = stack_a;
 	mistakes = 0;
 	total = 0;

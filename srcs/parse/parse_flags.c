@@ -6,28 +6,28 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 17:59:13 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/14 14:07:07 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/15 18:50:41 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	is_flag(char *s)
+static int	is_flag(char *str)
 {
-	return (s[0] == '-' && s[1] == '-');
+	return (str[0] == '-' && str[1] == '-');
 }
 
-static int	set_flag(char *s, t_flags *f)
+static int	set_flag(char *str, t_flags *f)
 {
-	if (!ft_strncmp(s, "--bench", 8))
+	if (!ft_strncmp(str, "--bench", 8))
 		f->bench = 1;
-	else if (!ft_strncmp(s, "--simple", 9))
+	else if (!ft_strncmp(str, "--simple", 9))
 		f->strategy = SIMPLE;
-	else if (!ft_strncmp(s, "--medium", 9))
+	else if (!ft_strncmp(str, "--medium", 9))
 		f->strategy = MEDIUM;
-	else if (!ft_strncmp(s, "--complex", 10))
+	else if (!ft_strncmp(str, "--complex", 10))
 		f->strategy = COMPLEX;
-	else if (!ft_strncmp(s, "--adaptive", 11))
+	else if (!ft_strncmp(str, "--adaptive", 11))
 		f->strategy = ADAPTIVE;
 	else
 		return (0);

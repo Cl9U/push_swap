@@ -6,32 +6,32 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 17:44:02 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/14 14:06:31 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/15 18:51:13 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	to_int(char *s, int *out)
+static int	to_int(char *str, int *out)
 {
 	long	n;
 	int		sign;
 
 	sign = 1;
 	n = 0;
-	if (*s == '-' || *s == '+')
+	if (*str == '-' || *str == '+')
 	{
-		if (*s == '-')
+		if (*str == '-')
 			sign = -1;
-		s++;
+		str++;
 	}
-	if (!*s)
+	if (!*str)
 		return (0);
-	while (*s)
+	while (*str)
 	{
-		if (!ft_isdigit(*s))
+		if (!ft_isdigit(*str))
 			return (0);
-		n = n * 10 + (*s++ - '0');
+		n = n * 10 + (*str++ - '0');
 		if (n * sign > INT_MAX || n * sign < INT_MIN)
 			return (0);
 	}
@@ -50,12 +50,12 @@ static int	has_duplicate(t_stack *stack, int value)
 	return (0);
 }
 
-static int	add_number(t_stack **stack, char *s)
+static int	add_number(t_stack **stack, char *str)
 {
 	t_stack	*node;
 	int		value;
 
-	if (!to_int(s, &value) || has_duplicate(*stack, value))
+	if (!to_int(str, &value) || has_duplicate(*stack, value))
 		return (0);
 	node = stack_new(value);
 	if (!node)

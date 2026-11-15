@@ -18,6 +18,7 @@ SRCS      = srcs/main.c \
             srcs/core/disorder.c \
             srcs/core/engine.c \
             srcs/core/ops_exec.c \
+			srcs/core/ops_basic.c \
             srcs/core/rank.c \
             srcs/core/stack.c \
             srcs/parse/parse_args.c \
@@ -27,8 +28,8 @@ SRCS      = srcs/main.c \
             srcs/strategies/medium.c \
             srcs/strategies/simple.c \
             srcs/strategies/tiny_sort.c \
-            srcs/utilts/m_utils.c \
-            srcs/utilts/s_utils.c
+            srcs/utils/m_utils.c \
+            srcs/utils/s_utils.c
 
 BONUS_SRCS = $(filter-out srcs/main.c, $(SRCS)) \
              bonus/checker_bonus.c \
