@@ -6,13 +6,13 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 14:32:24 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/14 21:45:37 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/18 16:06:45 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static const char	*op_name(t_op op)
+const char	*op_name(t_op op)
 {
 	static const char	*names[] = {"sa", "sb", "ss", "pa", "pb", "ra",
 		"rb", "rr", "rra", "rrb", "rrr"};
@@ -20,24 +20,56 @@ static const char	*op_name(t_op op)
 	return (names[op]);
 }
 
-void	exec_op(t_ctx *c, t_op op)
+void	run_op(t_ctx *context, t_op op)
 {
 	if (op == SA || op == SS)
-		op_swap(&c->stack_a);
+		op_swap(&context->stack_a);
 	if (op == SB || op == SS)
-		op_swap(&c->stack_b);
+		op_swap(&context->stack_b);
 	if (op == PA)
-		op_push(&c->stack_b, &c->stack_a);
+		op_push(&context->stack_b, &context->stack_a);
 	if (op == PB)
-		op_push(&c->stack_a, &c->stack_b);
+		op_push(&context->stack_a, &context->stack_b);
 	if (op == RA || op == RR)
-		op_rotate(&c->stack_a);
+		op_rotate(&context->stack_a);
 	if (op == RB || op == RR)
-		op_rotate(&c->stack_b);
+		op_rotate(&context->stack_b);
 	if (op == RRA || op == RRR)
-		op_rev_rotate(&c->stack_a);
+		op_rev_rotate(&context->stack_a);
 	if (op == RRB || op == RRR)
-		op_rev_rotate(&c->stack_b);
-	c->count[op]++;
-	ft_putendl_fd((char *)op_name(op), 1);
+		op_rev_rotate(&context->stack_b);
+}
+
+static int	grow_ops(t_ctx *context)
+{
+	unsigned char	*bigger;
+	int				cap;
+
+	cap = context->ops_cap * 2;
+	if (cap == 0)
+		cap = 1024;
+	bigger = malloc(cap);
+	if (!bigger)
+		return (0);
+	if (context->ops)
+	{
+		ft_memcpy(bigger, context->ops, context->ops_len);
+		free(context->ops);
+	}
+	context->ops = bigger;
+	context->ops_cap = cap;
+	return (1);
+}
+
+void	exec_op(t_ctx *context, t_op op)
+{
+	run_op(context, op);
+	if (context->fail)
+		return ;
+	if (context->ops_len == context->ops_cap && !grow_ops(context))
+	{
+		context->fail = 1;
+		return ;
+	}
+	context->ops[context->ops_len++] = (unsigned char)op;
 }

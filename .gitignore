@@ -76,3 +76,4 @@ program
 *.txt
 push_swap
 checker
+obj/

@@ -6,42 +6,43 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 18:57:53 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/15 23:11:21 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/18 15:34:33 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	print_error(void)
+static int	finish(t_ctx *context, t_flags *flags, double disorder)
 {
-	return (write(2, "Error\n", 6), 1);
-}
+	int	ok;
 
-static void	print_stack(t_stack *stack)
-{
-	while (stack)
-	{
-		ft_printf("%d ", stack->value);
-		stack = stack->next;
-	}
-	ft_printf("\n");
+	ok = flush_ops(context);
+	if (ok && flags->bench)
+		print_bench(context, flags, disorder);
+	stack_clear(&context->stack_a);
+	stack_clear(&context->stack_b);
+	free(context->ops);
+	if (!ok)
+		ft_dprintf(2, "Error\n");
+	return (!ok);
 }
 
 int	main(int ac, char **av)
 {
 	t_ctx	context;
 	t_flags	flags;
+	double	disorder;
 
 	if (ac < 2)
 		return (0);
 	if (parse_flags(ac, av, &flags) < 0)
-		return (print_error());
+		return (ft_dprintf(2, "Error\n"), 1);
 	ft_bzero(&context, sizeof(context));
 	if (!parse_args(ac, av, &context.stack_a))
-		return (print_error());
-	engine_run(&context, &flags);
-	print_stack(context.stack_a);
-	stack_clear(&context.stack_a);
-	stack_clear(&context.stack_b);
-	return (0);
+		return (ft_dprintf(2, "Error\n"), 1);
+	if (!context.stack_a)
+		return (0);
+	disorder = compute_disorder(context.stack_a);
+	engine_run(&context, &flags, disorder);
+	return (finish(&context, &flags, disorder));
 }

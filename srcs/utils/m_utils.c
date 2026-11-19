@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   m_utils.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 18:12:20 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/14 00:45:18 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/18 15:35:19 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,29 +20,10 @@ t_stack	*stack_new(int value)
 	if (!node)
 		return (NULL);
 	node->value = value;
+	node->index = 0;
+	node->keep = 0;
 	node->next = NULL;
 	return (node);
-}
-
-void	stack_add_front(t_stack **stack, t_stack *node)
-{
-	node->next = *stack;
-	*stack = node;
-}
-
-void	stack_add_back(t_stack **stack, t_stack *node)
-{
-	t_stack	*last;
-
-	if (!*stack)
-	{
-		*stack = node;
-		return ;
-	}
-	last = *stack;
-	while (last->next)
-		last = last->next;
-	last->next = node;
 }
 
 void	stack_clear(t_stack **stack)

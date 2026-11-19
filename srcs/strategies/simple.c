@@ -6,13 +6,13 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 18:57:29 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/15 18:57:36 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/18 15:38:11 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	min_pos(t_stack *stack)
+int	min_pos(t_stack *stack)
 {
 	int	pos;
 	int	best;
@@ -34,32 +34,14 @@ static int	min_pos(t_stack *stack)
 	return (best);
 }
 
-static void	bring_to_top(t_ctx *context, int pos, int size)
-{
-	int	i;
-
-	if (pos <= size / 2)
-	{
-		i = 0;
-		while (i++ < pos)
-			exec_op(context, RA);
-	}
-	else
-	{
-		i = pos;
-		while (i++ < size)
-			exec_op(context, RRA);
-	}
-}
-
 void	sort_simple(t_ctx *context)
 {
 	int	size;
 
 	size = stack_size(context->stack_a);
-	while (size > 1)
+	while (size > 1 && !is_sorted(context->stack_a))
 	{
-		bring_to_top(context, min_pos(context->stack_a), size);
+		rotate_stack(context, min_pos(context->stack_a), size, RA);
 		exec_op(context, PB);
 		size--;
 	}
