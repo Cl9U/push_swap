@@ -6,7 +6,7 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 18:12:20 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/18 15:35:19 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/21 18:42:20 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ t_stack	*stack_new(int value)
 		return (NULL);
 	node->value = value;
 	node->index = 0;
-	node->keep = 0;
 	node->next = NULL;
 	return (node);
 }

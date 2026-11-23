@@ -25,8 +25,6 @@ SRCS       = srcs/main.c \
              srcs/parse/parse_flags.c \
              srcs/strategies/adaptive.c \
              srcs/strategies/complex.c \
-             srcs/strategies/lis_mark.c \
-             srcs/strategies/lis_sort.c \
              srcs/strategies/medium.c \
              srcs/strategies/rotate.c \
              srcs/strategies/simple.c \

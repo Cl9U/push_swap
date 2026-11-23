@@ -6,7 +6,7 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 15:48:37 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/18 16:09:37 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/21 18:42:04 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ typedef struct s_stack
 {
 	int				value;
 	int				index;
-	int				keep;
 	struct s_stack	*next;
 }	t_stack;
 
@@ -123,11 +122,9 @@ void		sort_simple(t_ctx *context);
 void		sort_complex(t_ctx *context);
 void		sort_medium(t_ctx *context);
 void		sort_adaptive(t_ctx *context);
-void		sort_lis(t_ctx *context);
 void		sort_tiny(t_ctx *context);
 int			min_pos(t_stack *stack_a);
 int			pick_strategy(double disorder);
-int			mark_lis(t_stack *stack, int size);
 
 /*----------| Rotation helpers |----------*/
 
