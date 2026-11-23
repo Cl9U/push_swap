@@ -6,7 +6,9 @@ CFLAGS     = -Wall -Wextra -Werror
 LIBFT_DIR  = libft
 LIBFT      = $(LIBFT_DIR)/libft.a
 INCLUDES   = -Iincludes -I$(LIBFT_DIR)
-HEADER     = includes/push_swap.h includes/checker_bonus.h
+HEADER     = includes/push_swap.h includes/checker_bonus.h \
+             $(LIBFT_DIR)/libft.h $(LIBFT_DIR)/ft_printf.h \
+             $(LIBFT_DIR)/get_next_line.h
 
 OBJ_DIR    = obj
 
@@ -41,15 +43,17 @@ BONUS_SRCS = bonus/checker_bonus.c \
 OBJS       = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 BONUS_OBJS = $(BONUS_SRCS:%.c=$(OBJ_DIR)/%.o)
 
-all: libft $(NAME)
+all: $(NAME)
 
-libft:
+$(LIBFT): FORCE
 	@$(MAKE) --no-print-directory -C $(LIBFT_DIR)
+
+FORCE:
 
 $(NAME): $(OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
-bonus: libft $(BONUS)
+bonus: $(BONUS)
 
 $(BONUS): $(BONUS_OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(BONUS_OBJS) $(LIBFT) -o $(BONUS)
@@ -66,6 +70,8 @@ fclean: clean
 	rm -f $(NAME) $(BONUS)
 	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) fclean
 
-re: fclean all
+re:
+	@$(MAKE) --no-print-directory fclean
+	@$(MAKE) --no-print-directory all
 
-.PHONY: all bonus clean fclean re libft
+.PHONY: all bonus clean fclean re FORCE
