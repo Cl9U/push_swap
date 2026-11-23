@@ -12,9 +12,6 @@ OBJ_DIR    = obj
 
 SRCS       = srcs/main.c \
              srcs/bench/bench.c \
-             srcs/bench/opt_emit.c \
-             srcs/bench/opt_rot.c \
-             srcs/bench/optimize.c \
              srcs/core/disorder.c \
              srcs/core/engine.c \
              srcs/core/ops_basic.c \

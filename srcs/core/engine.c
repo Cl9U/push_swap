@@ -6,7 +6,7 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 14:32:22 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/18 16:07:12 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/23 18:50:06 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ void	engine_run(t_ctx *context, t_flags *flag, double disorder)
 		context->used = pick_strategy(disorder);
 	if (is_sorted(context->stack_a))
 		return ;
-	context->total = stack_size(context->stack_a);
 	assign_rank(context->stack_a);
 	if (flag->strategy == ADAPTIVE)
 		sort_adaptive(context);

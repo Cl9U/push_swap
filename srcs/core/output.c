@@ -6,7 +6,7 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 16:06:20 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/18 16:06:50 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/23 20:17:01 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,37 +55,26 @@ static char	*build_output(t_ctx *context, size_t *len)
 		*len += ft_strlen(op_name(context->ops[i++])) + 1;
 	buf = malloc(*len + 1);
 	if (buf)
-		fill_output(buf, context);
-	return (buf);
-}
-
-static void	write_all(char *buf, size_t len)
-{
-	ssize_t	written;
-
-	while (len > 0)
 	{
-		written = write(1, buf, len);
-		if (written <= 0)
-			return ;
-		buf += written;
-		len -= (size_t)written;
+		fill_output(buf, context);
+		buf[*len] = '\0';
 	}
+	return (buf);
 }
 
 int	flush_ops(t_ctx *context)
 {
 	char	*buf;
 	size_t	len;
+	int		ret;
 
 	if (context->fail)
 		return (0);
-	optimize_ops(context);
 	count_ops(context);
 	buf = build_output(context, &len);
 	if (!buf)
 		return (0);
-	write_all(buf, len);
+	ret = ft_printf("%s", buf);
 	free(buf);
-	return (1);
+	return (ret >= 0);
 }

@@ -6,7 +6,7 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 15:48:37 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/21 18:42:04 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/23 20:29:48 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ typedef enum e_op
 	RRR
 }	t_op;
 
-/*------| Optimizer state |------*/
+/*------| Program Context |------*/
 
 typedef struct s_ctx
 {
@@ -75,19 +75,8 @@ typedef struct s_ctx
 	unsigned char	*ops;
 	int				ops_len;
 	int				ops_cap;
-	int				total;
 	int				fail;
 }	t_ctx;
-
-typedef struct s_opt
-{
-	unsigned char	*out;
-	int				m;
-	int				na;
-	int				nb;
-	int				sa;
-	int				sb;
-}	t_opt;
 
 /*-----| Operation Function |-----*/
 
@@ -131,11 +120,8 @@ int			pick_strategy(double disorder);
 void		rotate_stack(t_ctx *context, int pos, int size, t_op fwd);
 int			succ_pos(t_stack *stack, int index);
 
-/*----------| Output / Optimizer |----------*/
+/*----------| Output |----------*/
 
-void		optimize_ops(t_ctx *context);
-int			opt_reduce(t_ctx *context, unsigned char *out);
-void		opt_flush_seg(t_opt *o);
 int			flush_ops(t_ctx *context);
 
 /*----------| Stack Bench |----------*/

@@ -6,7 +6,7 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 20:44:48 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/18 16:08:44 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/23 20:29:33 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,19 +43,13 @@ static void	print_counts(t_ctx *context, int from, int to)
 void	print_bench(t_ctx *context, t_flags *flag, double disorder)
 {
 	char	*pct;
-	int		total;
-	int		i;
 
 	pct = ft_dtoa(disorder * 100, 2);
 	ft_dprintf(2, "[bench] disorder: %s%%\n", pct);
 	free(pct);
 	ft_dprintf(2, "[bench] strategy: %s / %s\n",
 		strategy_name(flag), complexity(context->used));
-	total = 0;
-	i = 0;
-	while (i < 11)
-		total += context->count[i++];
-	ft_dprintf(2, "[bench] total_ops: %d\n", total);
+	ft_dprintf(2, "[bench] total_ops: %d\n", context->ops_len);
 	print_counts(context, SA, PB + 1);
 	print_counts(context, RA, RRR + 1);
 }
