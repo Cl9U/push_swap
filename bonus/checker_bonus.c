@@ -6,7 +6,7 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 21:13:12 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/23 20:23:25 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/25 12:59:30 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static int	print_error(t_ctx *context)
 {
 	stack_clear(&context->stack_a);
 	stack_clear(&context->stack_b);
-	ft_dprintf(2, "Error\n");
+	write(2, "Error\n", 6);
 	return (1);
 }
 
@@ -46,9 +46,9 @@ int	main(int ac, char **av)
 	if (!read_ops(&context))
 		return (print_error(&context));
 	if (is_sorted(context.stack_a) && !context.stack_b)
-		ft_printf("OK\n");
+		write(1, "OK\n", 3);
 	else
-		ft_printf("KO\n");
+		write(1, "KO\n", 3);
 	stack_clear(&context.stack_a);
 	stack_clear(&context.stack_b);
 	return (0);

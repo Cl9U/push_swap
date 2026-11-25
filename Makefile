@@ -7,8 +7,7 @@ LIBFT_DIR  = libft
 LIBFT      = $(LIBFT_DIR)/libft.a
 INCLUDES   = -Iincludes -I$(LIBFT_DIR)
 HEADER     = includes/push_swap.h includes/checker_bonus.h \
-             $(LIBFT_DIR)/libft.h $(LIBFT_DIR)/ft_printf.h \
-             $(LIBFT_DIR)/get_next_line.h
+             $(LIBFT_DIR)/libft.h $(LIBFT_DIR)/get_next_line.h
 
 OBJ_DIR    = obj
 

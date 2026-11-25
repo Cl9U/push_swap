@@ -6,7 +6,7 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 18:57:53 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/23 20:14:51 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/25 12:52:40 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static int	finish(t_ctx *context, t_flags *flags, double disorder)
 	stack_clear(&context->stack_b);
 	free(context->ops);
 	if (!ok)
-		ft_dprintf(2, "Error\n");
+		return (write(2, "Error\n", 6), 1);
 	return (!ok);
 }
 
@@ -36,10 +36,10 @@ int	main(int ac, char **av)
 	if (ac < 2)
 		return (0);
 	if (parse_flags(ac, av, &flags) < 0)
-		return (ft_dprintf(2, "Error\n"), 1);
+		return (write(2, "Error\n", 6), 1);
 	ft_bzero(&context, sizeof(context));
 	if (!parse_args(ac, av, &context.stack_a))
-		return (ft_dprintf(2, "Error\n"), 1);
+		return (write(2, "Error\n", 6), 1);
 	if (!context.stack_a)
 		return (0);
 	disorder = compute_disorder(context.stack_a);

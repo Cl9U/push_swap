@@ -1,7 +1,7 @@
 NAME = libft.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-HEADER = libft.h ft_printf.h get_next_line.h
+HEADER = libft.h get_next_line.h
 SRCS = ft_atoi.c \
        ft_bzero.c \
        ft_calloc.c \
@@ -45,21 +45,6 @@ SRCS = ft_atoi.c \
        ft_substr.c \
        ft_tolower.c \
        ft_toupper.c \
-       ft_dtoa.c \
-       ft_parse.c \
-       ft_print_char.c \
-       ft_print_float.c \
-       ft_print_hex_low.c \
-       ft_print_hex_up.c \
-       ft_print_nbr.c \
-       ft_print_percent.c \
-       ft_print_ptr.c \
-       ft_print_str.c \
-       ft_print_unsigned.c \
-       ft_printchar_count.c \
-       ft_printf.c \
-       ft_utoa.c \
-       ft_write_all.c \
        get_next_line.c \
        get_next_line_utils.c
 OBJS = $(SRCS:.c=.o)

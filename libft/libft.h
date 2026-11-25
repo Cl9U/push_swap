@@ -6,7 +6,7 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 11:55:11 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/14 15:32:01 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/25 15:09:18 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@
 # include <limits.h>
 # include <unistd.h>
 # include <stdint.h>
-# include "ft_printf.h"
 # include "get_next_line.h"
 
 typedef struct s_list
