@@ -26,7 +26,6 @@ SRCS       = srcs/main.c \
              srcs/strategies/medium.c \
              srcs/strategies/rotate.c \
              srcs/strategies/simple.c \
-             srcs/strategies/small_sort.c \
              srcs/strategies/tiny_sort.c \
              srcs/utils/m_utils.c \
              srcs/utils/s_utils.c

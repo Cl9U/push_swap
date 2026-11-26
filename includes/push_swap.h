@@ -6,7 +6,7 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 15:48:37 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/25 12:43:43 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/26 13:09:21 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,9 +128,5 @@ int			flush_ops(t_ctx *context);
 
 void		print_bench(t_ctx *context, t_flags *flag, double disorder);
 
-/*----------| Quick Sort |----------*/
-
-void		small_a(t_ctx *context, int k);
-void		small_b(t_ctx *context, int k);
 
 #endif
