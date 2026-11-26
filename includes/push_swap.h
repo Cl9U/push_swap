@@ -6,7 +6,7 @@
 /*   By: sfaraji <sfaraji@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 15:48:37 by sfaraji           #+#    #+#             */
-/*   Updated: 2026/11/26 13:09:21 by sfaraji          ###   ########.fr       */
+/*   Updated: 2026/11/26 18:20:51 by sfaraji          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,6 +127,5 @@ int			flush_ops(t_ctx *context);
 /*----------| Stack Bench |----------*/
 
 void		print_bench(t_ctx *context, t_flags *flag, double disorder);
-
 
 #endif
